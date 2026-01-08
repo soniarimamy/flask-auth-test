@@ -1,0 +1,42 @@
+# Fichiers Python compilés
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environnement virtuel
+venv/
+env/
+.venv/
+
+# Fichiers IDE (PyCharm)
+.idea/
+*.iml
+*.iws
+
+# Fichiers temporaires
+*.log
+*.tmp
+*.bak
+
+# Test output
+.pytest_cache/
+htmlcov/
+coverage.xml
+nosetests.xml
+
+# Selenium / WebDriver downloads
+*.chromedriver
+*.geckodriver
+*.msedgedriver
+
+# JMeter files
+jmeter/*.jtl
+jmeter/*.log
+
+# Fichiers générés pour le TP
+*.pdf
+*.docx
+
+# Système
+.DS_Store
+Thumbs.db

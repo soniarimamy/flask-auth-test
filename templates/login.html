@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+</head>
+<body>
+<h2>Connexion</h2>
+
+<form id="loginForm">
+    <input type="text" id="login" placeholder="Login"><br><br>
+    <input type="password" id="password" placeholder="Password"><br><br>
+    <button type="submit">Se connecter</button>
+</form>
+
+<div id="snackbar"></div>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const login = document.getElementById("login").value;
+    const password = document.getElementById("password").value;
+
+    const response = await fetch("/login", {
+        method: "POST",
+        headers: {"Content-Type": "application/x-www-form-urlencoded"},
+        body: `login=${login}&password=${password}`
+    });
+
+    const result = await response.json();
+
+    if (result.success) {
+        window.location.href = "/home";
+    } else {
+        showSnackBar(result.message);
+    }
+});
+
+function showSnackBar(message) {
+    const sb = document.getElementById("snackbar");
+    sb.innerText = message;
+    sb.style.display = "block";
+    setTimeout(() => sb.style.display = "none", 3000);
+}
+</script>
+
+</body>
+</html>
